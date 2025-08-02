@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="/customer site/dashboardm.css" />
+</head>
+
+<body>
+    <h2>Welcome to Lakshmi Gold Covering</h2>
+    <div id="product-container"></div>
+
+    <script src="/customer site/product.js"></script>
+    <script>
+        const container = document.getElementById('product-container');
+
+        products.forEach(product => {
+            const box = document.createElement('div');
+            box.className = 'product-box';
+            box.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" />
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <p>₹${product.price}</p>
+        <p>Stock: ${product.stock}</p>
+        <p>Rating: ⭐${product.rating}</p>
+        <button onclick="viewProduct('${product.id}')">View More</button>
+      `;
+            container.appendChild(box);
+        });
+
+        function viewProduct(id) {
+            localStorage.setItem('selectedProductId', id);
+            window.location.href = 'product.html';
+        }
+    </script>
+</body>
+
+</html>
+
+</html>

@@ -1,0 +1,147 @@
+/* Body and Reset */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fdf7e5;
+}
+
+
+/* Header Bar */
+
+header {
+    background-color: #ffcc00;
+    color: #000;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 24px;
+    margin: 0;
+    font-weight: bold;
+}
+
+
+/* Dropdown Menu */
+
+.menu {
+    position: relative;
+}
+
+.menu-button {
+    background-color: #fff3cd;
+    border: 1px solid #d1a900;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #000;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 110%;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+    z-index: 1000;
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #333;
+    transition: background 0.2s;
+}
+
+.dropdown a:hover {
+    background-color: #f9f9f9;
+}
+
+
+/* Product Grid Layout */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    overflow-y: auto;
+    max-height: calc(100vh - 80px);
+}
+
+
+/* Product Box */
+
+.product-box {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    padding: 15px;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-box:hover {
+    transform: scale(1.02);
+}
+
+.product-box img {
+    max-width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* Product Details */
+
+.product-details {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-details h3 {
+    margin: 5px 0;
+    font-size: 18px;
+    color: #222;
+}
+
+.product-details p {
+    margin: 3px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+
+/* View Button */
+
+.view-button {
+    margin-top: auto;
+    padding: 10px 14px;
+    background-color: #ffcc00;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.view-button:hover {
+    background-color: #f5b800;
+}

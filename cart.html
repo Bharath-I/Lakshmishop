@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cart</title>
+</head>
+
+<body>
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="checkout()">Checkout Selected</button>
+
+    <script>
+        const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+        const container = document.getElementById('cart-items');
+        let total = 0;
+        let selected = [];
+
+        cartItems.forEach((item, index) => {
+            total += item.price;
+            const div = document.createElement('div');
+            div.innerHTML = `
+        <input type="checkbox" onchange="toggleItem(${index})" />
+        <img src="${item.image}" width="100" />
+        <strong>${item.name}</strong> - ₹${item.price}
+        <p onclick="viewProduct('${item.id}')">View</p>
+        <hr>
+      `;
+            container.appendChild(div);
+        });
+
+        document.getElementById('total').textContent = total;
+
+        function toggleItem(index) {
+            const item = cartItems[index];
+            if (selected.includes(item)) {
+                selected = selected.filter(p => p.id !== item.id);
+            } else {
+                selected.push(item);
+            }
+        }
+
+        function checkout() {
+            if (selected.length === 0) {
+                alert("Select at least one item");
+                return;
+            }
+            localStorage.setItem('checkoutItems', JSON.stringify(selected));
+            window.location.href = 'checkout.html';
+        }
+
+        function viewProduct(id) {
+            localStorage.setItem('selectedProductId', id);
+            window.location.href = 'product.html';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Checkout</title>
+</head>
+
+<body>
+    <h2>Checkout Page</h2>
+    <div id="checkout-items"></div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="confirmCheckout()">Confirm & Pay</button>
+
+    <script>
+        const items = JSON.parse(localStorage.getItem('checkoutItems')) || [];
+        const container = document.getElementById('checkout-items');
+        let total = 0;
+
+        if (items.length === 0) {
+            container.innerHTML = "<p>No items to checkout</p>";
+        } else {
+            items.forEach(item => {
+                total += item.price;
+                const div = document.createElement('div');
+                div.innerHTML = `
+          <img src="${item.image}" width="100" />
+          <strong>${item.name}</strong> - ₹${item.price}<br>
+          <p>${item.description}</p>
+          <hr>
+        `;
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('total').textContent = total;
+
+        function confirmCheckout() {
+            if (items.length === 0) {
+                alert("No items selected!");
+                return;
+            }
+
+            // Save order for reference (optional)
+            localStorage.setItem('lastOrder', JSON.stringify(items));
+
+            // Clear cart and checkout items
+            localStorage.removeItem('checkoutItems');
+
+            // Redirect to confirmation page
+            window.location.href = 'buy.html';
+        }
+    </script>
+</body>
+
+</html>
